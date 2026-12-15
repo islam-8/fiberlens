@@ -1,0 +1,33 @@
+{
+ "metrics": {
+  "healthy_links": 300.0,
+  "healthy_false_fail_rate": 0.0,
+  "healthy_pass_rate": 0.853333,
+  "healthy_inconclusive_rate": 0.146667,
+  "defective_links": 274.0,
+  "defect_catch_rate": 1.0,
+  "catch_rate_unexpected_bend": 1.0,
+  "catch_rate_bad_connector": 1.0,
+  "catch_rate_bad_splice": 1.0,
+  "catch_rate_fibre_cut": 1.0,
+  "catch_rate_dirty_connector": 1.0
+ },
+ "details": {
+  "healthy": {
+   "PASS": 256,
+   "INCONCLUSIVE": 44,
+   "FAIL": 0
+  },
+  "inconclusive_reasons": {
+   "fibre attenuation A->B": 2,
+   "loss": 56,
+   "reflectance": 15,
+   "fibre attenuation B->A": 1
+  }
+ },
+ "experiment": "verdicts",
+ "trials": 300,
+ "seed": 20240601,
+ "elapsed_s": 48.4,
+ "quick": false
+}

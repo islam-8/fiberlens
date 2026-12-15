@@ -1,0 +1,14 @@
+{
+ "metrics": {
+  "traces_with_in_fibre_ghost": 299.0,
+  "ghost_events_reported": 348.0,
+  "ghost_events_flagged_fraction": 0.951149,
+  "traces_with_unflagged_ghost_fraction": 0.026756,
+  "far_end_found_fraction": 1.0
+ },
+ "experiment": "ghosts",
+ "trials": 300,
+ "seed": 20240601,
+ "elapsed_s": 4.5,
+ "quick": false
+}

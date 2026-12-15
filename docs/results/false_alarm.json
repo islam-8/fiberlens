@@ -1,0 +1,16 @@
+{
+ "metrics": {
+  "false_events_per_100km": 0.0,
+  "traces_with_false_event_fraction": 0.0,
+  "end_found_fraction_margin_ge_8db": 1.0,
+  "fibre_km_simulated": 63407.536399
+ },
+ "details": {
+  "false_event_kinds": {}
+ },
+ "experiment": "false_alarm",
+ "trials": 1500,
+ "seed": 20240601,
+ "elapsed_s": 32.6,
+ "quick": false
+}

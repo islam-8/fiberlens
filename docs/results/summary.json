@@ -1,0 +1,542 @@
+{
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+ },
+ "experiments": {
+  "false_alarm": {
+   "trials": 1500,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 32.6,
+   "metrics": {
+    "false_events_per_100km": 0.0,
+    "traces_with_false_event_fraction": 0.0,
+    "end_found_fraction_margin_ge_8db": 1.0,
+    "fibre_km_simulated": 63407.536399
+   },
+   "details": {
+    "false_event_kinds": {}
+   }
+  },
+  "detection": {
+   "trials": 1000,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 41.5,
+   "metrics": {
+    "events_total": 5456.0,
+    "pd_loss_ge_0p15_snr_ge_8": 0.998951,
+    "pd_loss_ge_0p50": 1.0,
+    "pd_loss_0p05_to_0p15": 0.985996,
+    "pd_connector_refl_ge_minus55": 1.0,
+    "false_events_per_100km": 0.03322,
+    "loss_bias_db": -0.00012,
+    "loss_rmse_db": 0.003891,
+    "loss_abs_err_p95_db": 0.006439,
+    "coverage_1sigma": 0.801434,
+    "coverage_2sigma": 0.951603,
+    "coverage_3sigma": 0.982474,
+    "z_std": 0.96808,
+    "position_error_p95_over_W": 0.162299,
+    "reflectance_abs_err_p95_db": 0.280471,
+    "reflectance_abs_err_median_db": 0.06411,
+    "end_position_error_p95_over_W": 0.051901,
+    "end_detected_fraction": 0.996,
+    "span_loss_error_p95_db": 0.011425,
+    "attenuation_error_p95_db_km": 0.002162
+   }
+  },
+  "bidirectional": {
+   "trials": 400,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 35.1,
+   "metrics": {
+    "splices_total": 1992.0,
+    "bidirectional_found_fraction": 0.998996,
+    "unidirectional_rmse_db": 0.080326,
+    "bidirectional_rmse_db": 0.002127,
+    "bidirectional_bias_db": -1.8e-05,
+    "improvement_factor": 37.769311,
+    "backscatter_step_rmse_db": 0.002125
+   }
+  },
+  "resolution": {
+   "trials": 40,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 24.1,
+   "metrics": {
+    "splice_resolved_ge_8W": 1.0,
+    "splice_resolved_ge_12W": 1.0,
+    "connector_resolved_ge_8W": 1.0,
+    "dead_zone_resolved_ge_16W": 0.975,
+    "silent_error_fraction": 0.00625
+   },
+   "table": {
+    "splice": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.075,
+     "4": 0.525,
+     "6": 0.9,
+     "8": 1.0,
+     "12": 1.0,
+     "16": 1.0,
+     "24": 1.0,
+     "32": 1.0
+    },
+    "connector": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.525,
+     "8": 1.0,
+     "12": 1.0,
+     "16": 1.0,
+     "24": 1.0,
+     "32": 1.0
+    },
+    "dead_zone": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.275,
+     "6": 0.675,
+     "8": 0.7,
+     "12": 0.775,
+     "16": 0.975,
+     "24": 1.0,
+     "32": 1.0
+    }
+   }
+  },
+  "ghosts": {
+   "trials": 300,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 4.5,
+   "metrics": {
+    "traces_with_in_fibre_ghost": 299.0,
+    "ghost_events_reported": 348.0,
+    "ghost_events_flagged_fraction": 0.951149,
+    "traces_with_unflagged_ghost_fraction": 0.026756,
+    "far_end_found_fraction": 1.0
+   }
+  },
+  "verdicts": {
+   "trials": 300,
+   "seed": 20240601,
+   "quick": false,
+   "elapsed_s": 48.4,
+   "metrics": {
+    "healthy_links": 300.0,
+    "healthy_false_fail_rate": 0.0,
+    "healthy_pass_rate": 0.853333,
+    "healthy_inconclusive_rate": 0.146667,
+    "defective_links": 274.0,
+    "defect_catch_rate": 1.0,
+    "catch_rate_unexpected_bend": 1.0,
+    "catch_rate_bad_connector": 1.0,
+    "catch_rate_bad_splice": 1.0,
+    "catch_rate_fibre_cut": 1.0,
+    "catch_rate_dirty_connector": 1.0
+   },
+   "details": {
+    "healthy": {
+     "PASS": 256,
+     "INCONCLUSIVE": 44,
+     "FAIL": 0
+    },
+    "inconclusive_reasons": {
+     "fibre attenuation A->B": 2,
+     "loss": 56,
+     "reflectance": 15,
+     "fibre attenuation B->A": 1
+    }
+   }
+  }
+ },
+ "requirements": [
+  {
+   "id": "R-FA-1",
+   "experiment": "false_alarm",
+   "metric": "false_events_per_100km",
+   "op": "<=",
+   "value": 0.5,
+   "text": "False mid-span events per 100 km of event-free fibre",
+   "observed": 0.0,
+   "status": "PASS",
+   "trials": 1500,
+   "quick": false
+  },
+  {
+   "id": "R-FA-2",
+   "experiment": "false_alarm",
+   "metric": "end_found_fraction_margin_ge_8db",
+   "op": ">=",
+   "value": 0.95,
+   "text": "Far end located within 2 pulse widths when >= 8 dB of dynamic range remains",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 1500,
+   "quick": false
+  },
+  {
+   "id": "R-DET-1",
+   "experiment": "detection",
+   "metric": "pd_loss_ge_0p15_snr_ge_8",
+   "op": ">=",
+   "value": 0.95,
+   "text": "P(detect) of events with apparent loss >= 0.15 dB (SNR margin >= 8 dB)",
+   "observed": 0.998951,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-DET-2",
+   "experiment": "detection",
+   "metric": "pd_loss_ge_0p50",
+   "op": ">=",
+   "value": 0.99,
+   "text": "P(detect) of events with apparent loss >= 0.50 dB",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-DET-3",
+   "experiment": "detection",
+   "metric": "pd_connector_refl_ge_minus55",
+   "op": ">=",
+   "value": 0.95,
+   "text": "P(detect) of connectors with reflectance >= -55 dB (SNR margin >= 8 dB)",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-DET-4",
+   "experiment": "detection",
+   "metric": "false_events_per_100km",
+   "op": "<=",
+   "value": 0.5,
+   "text": "False events per 100 km on links that contain real events",
+   "observed": 0.03322,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-1",
+   "experiment": "detection",
+   "metric": "loss_bias_db",
+   "op": "abs<=",
+   "value": 0.01,
+   "text": "Loss bias (SNR margin >= 8 dB), dB",
+   "observed": -0.00012,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-2",
+   "experiment": "detection",
+   "metric": "loss_rmse_db",
+   "op": "<=",
+   "value": 0.03,
+   "text": "Loss RMS error, dB",
+   "observed": 0.003891,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-3",
+   "experiment": "detection",
+   "metric": "loss_abs_err_p95_db",
+   "op": "<=",
+   "value": 0.06,
+   "text": "Loss absolute error, 95th percentile, dB",
+   "observed": 0.006439,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-4",
+   "experiment": "detection",
+   "metric": "coverage_1sigma",
+   "op": "between",
+   "value": [
+    0.6,
+    0.9
+   ],
+   "text": "Fraction of losses within the reported 1-sigma (nominal 0.68; optimistic or useless if outside)",
+   "observed": 0.801434,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-5",
+   "experiment": "detection",
+   "metric": "coverage_2sigma",
+   "op": ">=",
+   "value": 0.92,
+   "text": "Fraction of losses within the reported 2-sigma (nominal 0.95)",
+   "observed": 0.951603,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-5b",
+   "experiment": "detection",
+   "metric": "coverage_3sigma",
+   "op": ">=",
+   "value": 0.97,
+   "text": "Fraction of losses within the reported 3-sigma (nominal 0.997)",
+   "observed": 0.982474,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-6",
+   "experiment": "detection",
+   "metric": "position_error_p95_over_W",
+   "op": "<=",
+   "value": 0.75,
+   "text": "Event position error, 95th percentile, in pulse widths",
+   "observed": 0.162299,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-7",
+   "experiment": "detection",
+   "metric": "reflectance_abs_err_p95_db",
+   "op": "<=",
+   "value": 1.0,
+   "text": "Reflectance error (unsaturated, R < -38 dB), 95th percentile, dB",
+   "observed": 0.280471,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-8",
+   "experiment": "detection",
+   "metric": "end_position_error_p95_over_W",
+   "op": "<=",
+   "value": 0.75,
+   "text": "Far-end position error, 95th percentile, in pulse widths",
+   "observed": 0.051901,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-9",
+   "experiment": "detection",
+   "metric": "end_detected_fraction",
+   "op": ">=",
+   "value": 0.95,
+   "text": "Fraction of traces with the far end found (SNR margin >= 8 dB)",
+   "observed": 0.996,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-10",
+   "experiment": "detection",
+   "metric": "span_loss_error_p95_db",
+   "op": "<=",
+   "value": 0.1,
+   "text": "Span-loss error, 95th percentile, dB",
+   "observed": 0.011425,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-ACC-11",
+   "experiment": "detection",
+   "metric": "attenuation_error_p95_db_km",
+   "op": "<=",
+   "value": 0.01,
+   "text": "Mean fibre-attenuation error, 95th percentile, dB/km",
+   "observed": 0.002162,
+   "status": "PASS",
+   "trials": 1000,
+   "quick": false
+  },
+  {
+   "id": "R-BI-1",
+   "experiment": "bidirectional",
+   "metric": "bidirectional_found_fraction",
+   "op": ">=",
+   "value": 0.9,
+   "text": "Fraction of splices that receive a bidirectional loss",
+   "observed": 0.998996,
+   "status": "PASS",
+   "trials": 400,
+   "quick": false
+  },
+  {
+   "id": "R-BI-2",
+   "experiment": "bidirectional",
+   "metric": "bidirectional_rmse_db",
+   "op": "<=",
+   "value": 0.02,
+   "text": "Bidirectional splice-loss RMS error, dB",
+   "observed": 0.002127,
+   "status": "PASS",
+   "trials": 400,
+   "quick": false
+  },
+  {
+   "id": "R-BI-3",
+   "experiment": "bidirectional",
+   "metric": "improvement_factor",
+   "op": ">=",
+   "value": 3.0,
+   "text": "RMS-error improvement over unidirectional measurement",
+   "observed": 37.769311,
+   "status": "PASS",
+   "trials": 400,
+   "quick": false
+  },
+  {
+   "id": "R-BI-4",
+   "experiment": "bidirectional",
+   "metric": "backscatter_step_rmse_db",
+   "op": "<=",
+   "value": 0.03,
+   "text": "Back-scatter-step (MFD-mismatch) estimate RMS error, dB",
+   "observed": 0.002125,
+   "status": "PASS",
+   "trials": 400,
+   "quick": false
+  },
+  {
+   "id": "R-RES-1",
+   "experiment": "resolution",
+   "metric": "splice_resolved_ge_8W",
+   "op": ">=",
+   "value": 0.9,
+   "text": "Two 0.3 dB splices >= 8 pulse widths apart are resolved and measured (+/-0.1 dB)",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 40,
+   "quick": false
+  },
+  {
+   "id": "R-RES-2",
+   "experiment": "resolution",
+   "metric": "connector_resolved_ge_8W",
+   "op": ">=",
+   "value": 0.9,
+   "text": "Two reflective connectors >= 8 pulse widths apart are resolved and measured",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 40,
+   "quick": false
+  },
+  {
+   "id": "R-RES-3",
+   "experiment": "resolution",
+   "metric": "dead_zone_resolved_ge_16W",
+   "op": ">=",
+   "value": 0.9,
+   "text": "A splice >= 16 pulse widths after a saturating reflection is measured correctly",
+   "observed": 0.975,
+   "status": "PASS",
+   "trials": 40,
+   "quick": false
+  },
+  {
+   "id": "R-RES-4",
+   "experiment": "resolution",
+   "metric": "silent_error_fraction",
+   "op": "<=",
+   "value": 0.02,
+   "text": "Unresolved or mis-measured event pairs (spacing >= 3 pulse widths) that carry NO warning flag",
+   "observed": 0.00625,
+   "status": "PASS",
+   "trials": 40,
+   "quick": false
+  },
+  {
+   "id": "R-GH-1",
+   "experiment": "ghosts",
+   "metric": "traces_with_unflagged_ghost_fraction",
+   "op": "<=",
+   "value": 0.1,
+   "text": "Traces in which an in-fibre ghost is reported as a real event without a ghost flag",
+   "observed": 0.026756,
+   "status": "PASS",
+   "trials": 300,
+   "quick": false
+  },
+  {
+   "id": "R-GH-2",
+   "experiment": "ghosts",
+   "metric": "far_end_found_fraction",
+   "op": ">=",
+   "value": 0.95,
+   "text": "Far end found despite strong reflections and ghosts",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 300,
+   "quick": false
+  },
+  {
+   "id": "R-VER-1",
+   "experiment": "verdicts",
+   "metric": "healthy_false_fail_rate",
+   "op": "<=",
+   "value": 0.02,
+   "text": "Healthy links wrongly rejected (verdict FAIL)",
+   "observed": 0.0,
+   "status": "PASS",
+   "trials": 300,
+   "quick": false
+  },
+  {
+   "id": "R-VER-2",
+   "experiment": "verdicts",
+   "metric": "defect_catch_rate",
+   "op": ">=",
+   "value": 0.95,
+   "text": "Defective links rejected (verdict FAIL)",
+   "observed": 1.0,
+   "status": "PASS",
+   "trials": 300,
+   "quick": false
+  },
+  {
+   "id": "R-VER-3",
+   "experiment": "verdicts",
+   "metric": "healthy_pass_rate",
+   "op": ">=",
+   "value": 0.6,
+   "text": "Healthy links that receive a clean PASS (remainder INCONCLUSIVE)",
+   "observed": 0.853333,
+   "status": "PASS",
+   "trials": 300,
+   "quick": false
+  }
+ ],
+ "overall": "PASS"
+}
