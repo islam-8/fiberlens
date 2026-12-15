@@ -1,0 +1,17 @@
+samples: 15200   spacing: 2 m   pulse width: 30.63 m   launch dead zone: 54.0 m
+noise floor: found   usable range: 24518 m   far end: found
+link length: 24349.8 m
+span loss (first event to far end): 7.762 +/-0.005 dB
+mean fibre attenuation: 0.2057 dB/km
+
+  # type                  position (m)        loss (dB)   refl. (dB)  atten (dB/km)  dead zone  flags
+-----------------------------------------------------------------------------------------------------
+  1 reflective            149.7 +/-1.2   0.281 +/-0.002        -53.0          0.205       52.3  fixed_slope
+  2 non-reflective       2410.0 +/-2.1   0.071 +/-0.001            -          0.202          -  
+  3 non-reflective       7239.2 +/-5.3   0.051 +/-0.001            -          0.205          -  
+  4 non-reflective       9659.1 +/-6.8   0.359 +/-0.002            -          0.206          -  
+  5 reflective          12149.7 +/-8.6   0.949 +/-0.002        -33.9          0.208       54.3  reflectance_saturated(lower_bound)
+  6 non-reflective     16199.5 +/-11.3   0.848 +/-0.004            -          0.208          -  
+  7 non-reflective     17009.1 +/-12.1   0.120 +/-0.004            -          0.208          -  
+  8 non-reflective     21846.0 +/-15.7   0.111 +/-0.005            -          0.206          -  
+  9 end                24349.8 +/-17.1                -        -19.4              -          -  reflectance_saturated(lower_bound)

@@ -1,0 +1,74 @@
+# Pass/fail requirements for `fiberlens validate`.  Each entry compares one metric
+# produced by a Monte-Carlo experiment (src/fiberlens/validate.py) with a limit.
+# Thresholds are engineering targets for an acceptance-test tool, written down
+# before tuning; they are NOT fitted to the observed numbers.
+requirements:
+  # ---- false alarms ------------------------------------------------------------------
+  - {id: R-FA-1,  experiment: false_alarm, metric: false_events_per_100km, op: "<=", value: 0.5,
+     text: "False mid-span events per 100 km of event-free fibre"}
+  - {id: R-FA-2,  experiment: false_alarm, metric: end_found_fraction_margin_ge_8db, op: ">=", value: 0.95,
+     text: "Far end located within 2 pulse widths when >= 8 dB of dynamic range remains"}
+  # ---- detection -----------------------------------------------------------------------
+  - {id: R-DET-1, experiment: detection, metric: pd_loss_ge_0p15_snr_ge_8, op: ">=", value: 0.95,
+     text: "P(detect) of events with apparent loss >= 0.15 dB (SNR margin >= 8 dB)"}
+  - {id: R-DET-2, experiment: detection, metric: pd_loss_ge_0p50, op: ">=", value: 0.99,
+     text: "P(detect) of events with apparent loss >= 0.50 dB"}
+  - {id: R-DET-3, experiment: detection, metric: pd_connector_refl_ge_minus55, op: ">=", value: 0.95,
+     text: "P(detect) of connectors with reflectance >= -55 dB (SNR margin >= 8 dB)"}
+  - {id: R-DET-4, experiment: detection, metric: false_events_per_100km, op: "<=", value: 0.5,
+     text: "False events per 100 km on links that contain real events"}
+  # ---- measurement accuracy and uncertainty calibration ----------------------------------
+  - {id: R-ACC-1, experiment: detection, metric: loss_bias_db, op: "abs<=", value: 0.01,
+     text: "Loss bias (SNR margin >= 8 dB), dB"}
+  - {id: R-ACC-2, experiment: detection, metric: loss_rmse_db, op: "<=", value: 0.03,
+     text: "Loss RMS error, dB"}
+  - {id: R-ACC-3, experiment: detection, metric: loss_abs_err_p95_db, op: "<=", value: 0.06,
+     text: "Loss absolute error, 95th percentile, dB"}
+  - {id: R-ACC-4, experiment: detection, metric: coverage_1sigma, op: between, value: [0.60, 0.90],
+     text: "Fraction of losses within the reported 1-sigma (nominal 0.68; optimistic or useless if outside)"}
+  - {id: R-ACC-5, experiment: detection, metric: coverage_2sigma, op: ">=", value: 0.92,
+     text: "Fraction of losses within the reported 2-sigma (nominal 0.95)"}
+  - {id: R-ACC-5b, experiment: detection, metric: coverage_3sigma, op: ">=", value: 0.97,
+     text: "Fraction of losses within the reported 3-sigma (nominal 0.997)"}
+  - {id: R-ACC-6, experiment: detection, metric: position_error_p95_over_W, op: "<=", value: 0.75,
+     text: "Event position error, 95th percentile, in pulse widths"}
+  - {id: R-ACC-7, experiment: detection, metric: reflectance_abs_err_p95_db, op: "<=", value: 1.0,
+     text: "Reflectance error (unsaturated, R < -38 dB), 95th percentile, dB"}
+  - {id: R-ACC-8, experiment: detection, metric: end_position_error_p95_over_W, op: "<=", value: 0.75,
+     text: "Far-end position error, 95th percentile, in pulse widths"}
+  - {id: R-ACC-9, experiment: detection, metric: end_detected_fraction, op: ">=", value: 0.95,
+     text: "Fraction of traces with the far end found (SNR margin >= 8 dB)"}
+  - {id: R-ACC-10, experiment: detection, metric: span_loss_error_p95_db, op: "<=", value: 0.10,
+     text: "Span-loss error, 95th percentile, dB"}
+  - {id: R-ACC-11, experiment: detection, metric: attenuation_error_p95_db_km, op: "<=", value: 0.01,
+     text: "Mean fibre-attenuation error, 95th percentile, dB/km"}
+  # ---- bidirectional analysis ---------------------------------------------------------------
+  - {id: R-BI-1,  experiment: bidirectional, metric: bidirectional_found_fraction, op: ">=", value: 0.90,
+     text: "Fraction of splices that receive a bidirectional loss"}
+  - {id: R-BI-2,  experiment: bidirectional, metric: bidirectional_rmse_db, op: "<=", value: 0.02,
+     text: "Bidirectional splice-loss RMS error, dB"}
+  - {id: R-BI-3,  experiment: bidirectional, metric: improvement_factor, op: ">=", value: 3.0,
+     text: "RMS-error improvement over unidirectional measurement"}
+  - {id: R-BI-4,  experiment: bidirectional, metric: backscatter_step_rmse_db, op: "<=", value: 0.03,
+     text: "Back-scatter-step (MFD-mismatch) estimate RMS error, dB"}
+  # ---- resolution and dead zones ------------------------------------------------------------
+  - {id: R-RES-1, experiment: resolution, metric: splice_resolved_ge_8W, op: ">=", value: 0.90,
+     text: "Two 0.3 dB splices >= 8 pulse widths apart are resolved and measured (+/-0.1 dB)"}
+  - {id: R-RES-2, experiment: resolution, metric: connector_resolved_ge_8W, op: ">=", value: 0.90,
+     text: "Two reflective connectors >= 8 pulse widths apart are resolved and measured"}
+  - {id: R-RES-3, experiment: resolution, metric: dead_zone_resolved_ge_16W, op: ">=", value: 0.90,
+     text: "A splice >= 16 pulse widths after a saturating reflection is measured correctly"}
+  - {id: R-RES-4, experiment: resolution, metric: silent_error_fraction, op: "<=", value: 0.02,
+     text: "Unresolved or mis-measured event pairs (spacing >= 3 pulse widths) that carry NO warning flag"}
+  # ---- ghosts -----------------------------------------------------------------------------------
+  - {id: R-GH-1,  experiment: ghosts, metric: traces_with_unflagged_ghost_fraction, op: "<=", value: 0.10,
+     text: "Traces in which an in-fibre ghost is reported as a real event without a ghost flag"}
+  - {id: R-GH-2,  experiment: ghosts, metric: far_end_found_fraction, op: ">=", value: 0.95,
+     text: "Far end found despite strong reflections and ghosts"}
+  # ---- end-to-end accept/reject decisions --------------------------------------------------------
+  - {id: R-VER-1, experiment: verdicts, metric: healthy_false_fail_rate, op: "<=", value: 0.02,
+     text: "Healthy links wrongly rejected (verdict FAIL)"}
+  - {id: R-VER-2, experiment: verdicts, metric: defect_catch_rate, op: ">=", value: 0.95,
+     text: "Defective links rejected (verdict FAIL)"}
+  - {id: R-VER-3, experiment: verdicts, metric: healthy_pass_rate, op: ">=", value: 0.60,
+     text: "Healthy links that receive a clean PASS (remainder INCONCLUSIVE)"}

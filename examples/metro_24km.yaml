@@ -1,0 +1,21 @@
+# Healthy as-built metro link A-B, 24.35 km of ITU-T G.652.D fibre at 1550 nm.
+# Eight fusion splices (with small direction-dependent back-scatter steps that
+# mimic mode-field-diameter mismatch between cable reels), two connectors and an
+# open (PC/cleaved) far end whose Fresnel reflection is computed from the index.
+link:
+  name: "Metro A-B 24.35 km (healthy)"
+  wavelength_nm: 1550
+  group_index: 1.4682
+  attenuation_db_km: 0.205
+  end: {position_m: 24350.0, label: "ODF-B"}
+  events:
+    - {kind: connector, position_m: 150.0,   loss_db: 0.28, reflectance_db: -53.0, label: "ODF-A"}
+    - {kind: splice,    position_m: 2410.0,  loss_db: 0.03, bsc_step_db:  0.04,   label: "FS-01"}
+    - {kind: splice,    position_m: 4825.0,  loss_db: 0.05, bsc_step_db: -0.06,   label: "FS-02"}
+    - {kind: splice,    position_m: 7240.0,  loss_db: 0.02, bsc_step_db:  0.03,   label: "FS-03"}
+    - {kind: splice,    position_m: 9660.0,  loss_db: 0.06, bsc_step_db:  0.05,   label: "FS-04"}
+    - {kind: connector, position_m: 12150.0, loss_db: 0.42, reflectance_db: -49.0, label: "ODF-MID"}
+    - {kind: splice,    position_m: 14590.0, loss_db: 0.04, bsc_step_db: -0.03,   label: "FS-05"}
+    - {kind: splice,    position_m: 17010.0, loss_db: 0.05, bsc_step_db:  0.07,   label: "FS-06"}
+    - {kind: splice,    position_m: 19430.0, loss_db: 0.03, bsc_step_db: -0.02,   label: "FS-07"}
+    - {kind: splice,    position_m: 21850.0, loss_db: 0.07, bsc_step_db:  0.04,   label: "FS-08"}

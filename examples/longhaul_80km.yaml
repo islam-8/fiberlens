@@ -1,0 +1,20 @@
+# 80 km repeaterless span that is deliberately measured close to the OTDR's
+# dynamic-range limit (see examples/acq_longhaul.yaml): weak splices near the far
+# end are at the edge of what the trace can resolve.  The end is non-reflective
+# (angled-polish / index-matched), so only the vanishing back-scatter marks it.
+link:
+  name: "Long-haul 80 km (non-reflective end)"
+  wavelength_nm: 1550
+  group_index: 1.4682
+  attenuation_db_km: 0.196
+  end: {position_m: 80000.0, reflectance_db: null, label: "terminated end"}
+  events:
+    - {kind: splice,    position_m: 8200.0,  loss_db: 0.04, bsc_step_db:  0.05, label: "SP-01"}
+    - {kind: splice,    position_m: 16400.0, loss_db: 0.06, bsc_step_db: -0.04, label: "SP-02"}
+    - {kind: splice,    position_m: 24600.0, loss_db: 0.03, bsc_step_db:  0.06, label: "SP-03"}
+    - {kind: splice,    position_m: 32800.0, loss_db: 0.05, bsc_step_db: -0.05, label: "SP-04"}
+    - {kind: connector, position_m: 41000.0, loss_db: 0.38, reflectance_db: -50.0, label: "ODF-MID"}
+    - {kind: splice,    position_m: 49200.0, loss_db: 0.04, bsc_step_db:  0.03, label: "SP-05"}
+    - {kind: splice,    position_m: 57400.0, loss_db: 0.07, bsc_step_db: -0.06, label: "SP-06"}
+    - {kind: splice,    position_m: 65600.0, loss_db: 0.05, bsc_step_db:  0.04, label: "SP-07"}
+    - {kind: splice,    position_m: 73800.0, loss_db: 0.03, bsc_step_db: -0.03, label: "SP-08"}

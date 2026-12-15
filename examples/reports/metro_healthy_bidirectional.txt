@@ -1,0 +1,14 @@
+  # type                position (m)   loss A>B   loss B>A    bidir loss (dB)  bs-step d   refl.  seen / flags
+--------------------------------------------------------------------------------------------------------------
+  1 reflective          149.9 +/-8.5      0.280      0.282     0.281 +/-0.014     -0.001   -53.1  both; fixed_slope
+  2 non-reflective     2409.0 +/-2.1      0.069     -0.009     0.030 +/-0.001      0.039       -  A->B only; other_direction_by_guided_LSA
+  3 non-reflective    4823.8 +/-13.8     -0.009      0.113     0.052 +/-0.002     -0.061       -  B->A only; other_direction_by_guided_LSA
+  4 non-reflective     7239.8 +/-5.4      0.050     -0.010     0.020 +/-0.001      0.030       -  A->B only; other_direction_by_guided_LSA
+  5 non-reflective     9659.1 +/-6.8      0.112      0.010     0.061 +/-0.001      0.051       -  A->B only; other_direction_by_guided_LSA
+  6 reflective        12149.9 +/-6.1      0.419      0.420     0.420 +/-0.001     -0.000   -49.0  both
+  7 non-reflective    14590.8 +/-7.0      0.011      0.071     0.041 +/-0.001     -0.030       -  B->A only; other_direction_by_guided_LSA
+  8 non-reflective   17010.8 +/-12.0      0.118     -0.018     0.050 +/-0.001      0.068       -  A->B only; other_direction_by_guided_LSA
+  9 non-reflective    19429.4 +/-3.9      0.009      0.051     0.030 +/-0.001     -0.021       -  B->A only; other_direction_by_guided_LSA
+ 10 non-reflective    21849.8 +/-7.9      0.106      0.030     0.068 +/-0.002      0.038       -  both
+
+span loss: 5.997 +/-0.037 dB   link length: 24349.8 m

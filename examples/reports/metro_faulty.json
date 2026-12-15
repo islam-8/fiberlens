@@ -1,0 +1,168 @@
+{
+  "design": "Metro A-B 24.35 km acceptance",
+  "verdict": "FAIL",
+  "bidirectional": true,
+  "counts": {
+    "PASS": 12,
+    "FAIL": 5,
+    "MARGINAL": 0,
+    "UNVERIFIED": 0,
+    "INFO": 0
+  },
+  "checks": [
+    {
+      "id": "link length",
+      "category": "global",
+      "status": "PASS",
+      "message": "measured 24349.8 m vs design 24350.0 m (error -0.2 m, tolerance +/-60.0 m)",
+      "measured": 24349.751836295985,
+      "sigma": 17.08348089335959,
+      "limit": 24350.0
+    },
+    {
+      "id": "span loss",
+      "category": "global",
+      "status": "FAIL",
+      "message": "7.64 +/- 0.03 dB vs limit 6.60 dB",
+      "measured": 7.636773850914274,
+      "sigma": 0.030597488196167567,
+      "limit": 6.6
+    },
+    {
+      "id": "fibre attenuation A->B",
+      "category": "global",
+      "status": "PASS",
+      "message": "worst of 8 sections: 0.205 +/- 0.000 dB/km (206-2384 m) vs limit 0.250 dB/km",
+      "measured": 0.20464430843540218,
+      "sigma": 0.0004063287526654799,
+      "limit": 0.25
+    },
+    {
+      "id": "fibre attenuation B->A",
+      "category": "global",
+      "status": "PASS",
+      "message": "worst of 9 sections: 0.205 +/- 0.000 dB/km (54-2470 m) vs limit 0.250 dB/km",
+      "measured": 0.20454681327471771,
+      "sigma": 0.0002958275985307657,
+      "limit": 0.25
+    },
+    {
+      "id": "ODF-A loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.285 +/- 0.017 dB at 149.9 m vs limit 0.500 dB",
+      "measured": 0.28510416780348,
+      "sigma": 0.017116114055722387,
+      "limit": 0.5
+    },
+    {
+      "id": "ODF-A reflectance",
+      "category": "event",
+      "status": "PASS",
+      "message": "-53.1 +/- 1.0 dB vs limit -45.0 dB",
+      "measured": -53.134321139269375,
+      "sigma": 1.0006886236916457,
+      "limit": -45.0
+    },
+    {
+      "id": "FS-01 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.031 +/- 0.002 dB at 2410.0 m vs limit 0.100 dB",
+      "measured": 0.031173272990880463,
+      "sigma": 0.00172103174174753,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-02 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.049 +/- 0.002 dB at 4824.3 m vs limit 0.100 dB",
+      "measured": 0.04918682336735536,
+      "sigma": 0.00170673361603334,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-03 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.021 +/- 0.002 dB at 7239.2 m vs limit 0.100 dB",
+      "measured": 0.020890864732422187,
+      "sigma": 0.0015423896133946943,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-04 loss",
+      "category": "event",
+      "status": "FAIL",
+      "message": "0.310 +/- 0.001 dB at 9659.7 m vs limit 0.100 dB",
+      "measured": 0.3098339545611175,
+      "sigma": 0.001325464913576561,
+      "limit": 0.1
+    },
+    {
+      "id": "ODF-MID loss",
+      "category": "event",
+      "status": "FAIL",
+      "message": "0.949 +/- 0.002 dB at 12149.9 m vs limit 0.500 dB",
+      "measured": 0.9493498543014702,
+      "sigma": 0.0016182725164484446,
+      "limit": 0.5
+    },
+    {
+      "id": "ODF-MID reflectance",
+      "category": "event",
+      "status": "FAIL",
+      "message": "-34.0 +/- 1.0 dB vs limit -45.0 dB [receiver saturated: true reflectance is higher]",
+      "measured": -34.00391828310015,
+      "sigma": 1.0000042629405512,
+      "limit": -45.0
+    },
+    {
+      "id": "FS-05 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.039 +/- 0.001 dB at 14591.6 m vs limit 0.100 dB",
+      "measured": 0.03856117709397999,
+      "sigma": 0.0012504695571221905,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-06 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.050 +/- 0.002 dB at 17008.9 m vs limit 0.100 dB",
+      "measured": 0.050149161999526015,
+      "sigma": 0.002050581681273817,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-07 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.030 +/- 0.002 dB at 19431.8 m vs limit 0.100 dB",
+      "measured": 0.029639362036638417,
+      "sigma": 0.0015757729027396671,
+      "limit": 0.1
+    },
+    {
+      "id": "FS-08 loss",
+      "category": "event",
+      "status": "PASS",
+      "message": "0.071 +/- 0.002 dB at 21847.7 m vs limit 0.100 dB",
+      "measured": 0.07060429617845365,
+      "sigma": 0.0024776244883376623,
+      "limit": 0.1
+    },
+    {
+      "id": "unexpected event at 16199.9 m",
+      "category": "unexpected",
+      "status": "FAIL",
+      "message": "loss 0.849 +/- 0.002 dB (threshold 0.10 dB)",
+      "measured": null,
+      "sigma": null,
+      "limit": null
+    }
+  ],
+  "warnings": []
+}

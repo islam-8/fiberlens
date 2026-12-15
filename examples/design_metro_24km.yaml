@@ -1,0 +1,28 @@
+# Acceptance specification for the metro route (loss limits are example values,
+# set them from your own contract / budget).
+design:
+  name: "Metro A-B 24.35 km acceptance"
+  wavelength_nm: 1550
+  length_m: 24350.0
+  length_tolerance_m: 60.0
+  criteria:
+    max_splice_loss_db: 0.10
+    max_connector_loss_db: 0.50
+    max_connector_reflectance_db: -45.0
+    max_fiber_attenuation_db_km: 0.25
+    max_span_loss_db: 6.6
+    unexpected_loss_db: 0.10
+    unexpected_reflectance_db: -45.0
+    position_tolerance_m: 40.0
+    decision_sigma: 2.0
+  events:
+    - {id: ODF-A,   kind: connector, position_m: 150.0,   tolerance_m: 40.0}
+    - {id: FS-01,   kind: splice,    position_m: 2410.0}
+    - {id: FS-02,   kind: splice,    position_m: 4825.0}
+    - {id: FS-03,   kind: splice,    position_m: 7240.0}
+    - {id: FS-04,   kind: splice,    position_m: 9660.0}
+    - {id: ODF-MID, kind: connector, position_m: 12150.0}
+    - {id: FS-05,   kind: splice,    position_m: 14590.0}
+    - {id: FS-06,   kind: splice,    position_m: 17010.0}
+    - {id: FS-07,   kind: splice,    position_m: 19430.0}
+    - {id: FS-08,   kind: splice,    position_m: 21850.0}

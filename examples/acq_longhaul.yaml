@@ -1,0 +1,9 @@
+# Deliberately aggressive settings for an 80 km span: a short 300 ns pulse and 3 s of
+# averaging leave only ~6 dB of dynamic range at the far end, so weak splices near the
+# end are at the edge of what the trace can resolve (see the INCONCLUSIVE verdict).
+acquisition:
+  wavelength_nm: 1550
+  pulse_width_ns: 300
+  sample_spacing_m: 4.0
+  range_m: 100000.0
+  averaging_s: 3.0

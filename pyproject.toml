@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fiberlens"
+dynamic = ["version"]
+description = "OTDR digital twin, statistically qualified event analysis and link-acceptance verification for optical fibre plant"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ESLAM EMAD ISMAIL" }]
+keywords = ["otdr", "optical fiber", "telecommunications", "link budget", "fiber testing", "event analysis"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Telecommunications Industry",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Networking",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["matplotlib>=3.7", "pytest>=7"]
+
+[project.scripts]
+fiberlens = "fiberlens.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "fiberlens.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fiberlens = ["requirements.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
